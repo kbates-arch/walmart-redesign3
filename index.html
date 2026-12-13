@@ -821,7 +821,7 @@ function handleCode(raw,fromCam,src){
     var rid='r'+Date.now();S.cart.push({k:'DUP:'+t,rid:rid,dupe:true,n:PRODUCTS[t][0],p:PRODUCTS[t][1],q:1});S.newest=S.cart.length-1;S.lastAddAt=Date.now();S.lastAct=Date.now();scanOk();
     showToast(t,rid);log('duplicate_detected',PRODUCTS[t][0]);
    }else addProduct(t);
-   if(t=='NAAN'&&!dupe&&T.running&&T.scn&&T.scn.id=='S07'&&!T.autoDup&&src!='auto-duplicate'){T.autoDup=true;setTimeout(function(){S.lastCode='';S.lastSeen=0;handleCode('NAAN',true,'auto-duplicate')},1300)}
+   if(t=='NAAN'&&!dupe&&T.running&&T.scn&&T.scn.id=='S07'&&!T.autoDup&&src!='auto-duplicate'){T.autoDup=true;setTimeout(function(){S.lastCode='';S.lastSeen=0;S.busy=false;handleCode('NAAN',true,'auto-duplicate')},250)}
   }else if(t=='COUPON1'){
    var has=S.cart.some(function(r){return r.k=='NAAN'});
    if(S.coupon){S.cam='err';S.camLabel='Coupon already used';S.readLabel='Coupon (already used)';bump('errors');log('scan_error','coupon already used');setStrip(strip('b','That coupon is already applied.'),3000)}
@@ -832,7 +832,7 @@ function handleCode(raw,fromCam,src){
   if(S.mode=='attract'&&(S.cart.length||S.coupon)){S.mode='scan'}
   render();
   setTimeout(function(){S.cam='idle';S.camLabel='';S.busy=false;if((S.mode=='scan'||S.mode=='attract')&&!S.sheet)render()},1200);
- },fromCam?320:0);
+ },(fromCam&&src!='auto-duplicate')?320:0);
 }
 window.__inject=function(c){handleCode(c,true,'backup')};
 function simDouble(){
